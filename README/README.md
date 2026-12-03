@@ -2,6 +2,8 @@
 
 ### This program simulates the work of an russian akinator program
 
+![
+](image-4.png)
 ## INSTRUCTIONS
 
 **To launch the program, you need to:**
