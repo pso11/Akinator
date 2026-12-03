@@ -95,17 +95,36 @@ stack_error_t write_stack(stack_t* stk, tree_node_t* def_elem)
     stack_error_t error_status = STACK_OK;
 
     tree_node_t* poped_value = 0;
-    txSpeak_poped_val(def_elem -> data);
+    char* definition = (char*)calloc((stk -> size) * MAX_NODE_LEN, sizeof(char));
+
+    strcat(definition, def_elem -> data);
+    strcat(definition, " - ");
     while (stk -> size != 0)
     {
         error_status = stack_pop(stk, &poped_value);
 
         if (poped_value == NULL)
-            txSpeak_no();
+           strcat(definition, "не ");
         else
-            txSpeak_poped_val(poped_value -> data);
+        {
+            if (stk -> size == 0)
+            {
+                strcat(definition, poped_value -> data);
+                strcat(definition, "\n");
+            }
+            else
+            {
+
+                strcat(definition, poped_value -> data);
+                strcat(definition, ", ");
+            }
+        }
     }
-    putchar('\n');
+
+    draw_definition(definition);
+    my_txSpeak(definition);
+
+    free(definition);
 
     return error_status;
 }
@@ -114,9 +133,9 @@ tree_error_t get_tree_elem(tree_node_t** def_elem, tree_t* tree)
 {
     tree_error_t tree_error_status = OK;
 
-    txSpeak_enter_word();
+    my_txSpeak("¬ведите определ€емое слово: ");
     char data[MAX_NODE_LEN] = {};
-    scanf("\n%[^\n]" TREE_SPECIFICATOR, data);
+    strcpy(data, txInputBox());
 
     tree_error_status = find_tree_elem(data, def_elem, tree -> tree_root);
 

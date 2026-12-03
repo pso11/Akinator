@@ -23,11 +23,11 @@ int tx_introduction(void)
 
     buttom_t struct_array[] =
     {
-        {100, 200, 300, 300, "Угадывание", RGB(245, 222, 179), TX_GOLD, TX_BLACK, TX_BLACK},
-        {400, 200, 600, 300, "Показать дерево", RGB(245, 222, 179), TX_GOLD, TX_BLACK, TX_BLACK},
-        {100, 400, 300, 500, "Определение", RGB(245, 222, 179), TX_GOLD, TX_BLACK, TX_BLACK},
-        {400, 400, 600, 500, "Сравнение", RGB(245, 222, 179), TX_GOLD, TX_BLACK, TX_BLACK},
-        {250, 600, 450, 700, "Выход", RGB(245, 222, 179), TX_GOLD, TX_BLACK, TX_BLACK}
+        {100, 200, 300, 300, "Угадывание",      TX_MILKY, TX_GOLD, TX_BLACK, TX_BLACK},
+        {400, 200, 600, 300, "Показать дерево", TX_MILKY, TX_GOLD, TX_BLACK, TX_BLACK},
+        {100, 400, 300, 500, "Определение",     TX_MILKY, TX_GOLD, TX_BLACK, TX_BLACK},
+        {400, 400, 600, 500, "Сравнение",       TX_MILKY, TX_GOLD, TX_BLACK, TX_BLACK},
+        {250, 600, 450, 700, "Выход",           TX_MILKY, TX_GOLD, TX_BLACK, TX_BLACK}
     };
 
     mouse_t mouse_coordinats = {};
@@ -93,6 +93,11 @@ void get_mouse_coordinats(mouse_t* mouse_coordinats)
     mouse_coordinats -> m_y = txMouseY();
 }
 
+void my_txSpeak(const char* string)
+{
+    txSpeak("%s", string);
+}
+
 int txSpeak_empty_database(void)
 {
     txSpeak("\vВаша база данных пуста.\n");
@@ -119,6 +124,14 @@ int txSpeak_negativ_answer(void)
     txSpeak("\vИ введите ответ, если нет: ");
 
     return 0;
+}
+
+void draw_definition(const char* string)
+{
+    tx_clear_window();
+
+    txDrawText(50, 300, 750, 700, string, DT_CENTER | DT_WORDBREAK);
+    txRedrawWindow();
 }
 
 int txSpeak_apologize(void)
@@ -223,22 +236,8 @@ int txSpeak_poped_val(tree_elem_t val)
     return 0;
 }
 
-int txSpeak_no_same_elem(void)
-{
-    txSpeak("\vСхожеств нет\n");
-
-    return 0;
-}
-
-int txSpeak_enter_word(void)
-{
-    txSpeak("\vВведите определяемое слово: ");
-
-    return 0;
-}
-
 void my_tx_destroy(void)
 {
-    txDestroyWindow();
+    txDisableAutoPause();
 }
 

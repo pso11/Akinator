@@ -30,23 +30,20 @@ void fwrite_graph_dump(const tree_t* tree)
     fprintf(graph_file, "}\n");
     fclose(graph_file);
 
-    char dot_cmd[MAX_PATH_LEN] = {};
-    snprintf(dot_cmd, sizeof(dot_cmd), "dot \"graphic_dump.txt\" -Tpng -o grapic_dump.png");
+    system("iconv -f CP1251 -t UTF-8 graphic_dump.txt > graphic_dump_8.txt");
 
+    char dot_cmd[MAX_PATH_LEN] = {};
+    snprintf(dot_cmd, sizeof(dot_cmd), "dot \"graphic_dump_8.txt\" -Tpng -o grapic_dump.png");
     system(dot_cmd);
 }
 
 void fprintf_node(FILE* file, tree_node_t* current_node, const char* label_color,
                   const char* stroke_color, const char* fill_color)
 {
-    char* translit_data = turn_to_translit(current_node -> data);
-
     fprintf(file,  "   \"%p\" [style = filled, fontcolor = \"%s\", fillcolor = \"%s\", color = \"%s\", shape = Mrecord, label = \" "
                         "{data = %" TREE_SPECIFICATOR " | {left_node = %p | right_node = %p} | {node = %p | parent_node =  %p}} \"];\n",
-                        current_node, label_color, fill_color, stroke_color, translit_data, current_node -> left_node,
+                        current_node, label_color, fill_color, stroke_color, current_node -> data, current_node -> left_node,
                         current_node -> right_node, current_node, current_node -> parent_node);
-
-    free(translit_data);
 }
 
 void fprintf_edge(FILE* file, tree_node_t* current_node, tree_node_t* linked_node,

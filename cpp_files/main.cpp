@@ -40,5 +40,7 @@ int main(const int argc, const char* argv[])
 
     }
 
+    my_tx_destroy();
+
     return 0;
 }

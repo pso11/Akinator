@@ -1,4 +1,3 @@
-#define TX_USE_SPEAK
 #include <TXLib.h>
 
 #include <stdio.h>
@@ -7,8 +6,8 @@
 
 #include "get_tree.h"
 #include "akinator.h"
-#include "guess_mode.h"
 #include "my_txSpeak.h"
+#include "guess_mode.h"
 
 tree_error_t guess_elem(tree_t* tree)
 {
